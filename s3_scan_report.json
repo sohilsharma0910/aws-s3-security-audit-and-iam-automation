@@ -1,0 +1,7 @@
+[
+  {
+    "bucket": "secure-audit-bucket",
+    "public_access_blocked": true,
+    "encryption_enabled": true
+  }
+]

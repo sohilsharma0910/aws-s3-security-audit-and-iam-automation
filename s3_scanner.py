@@ -18,6 +18,15 @@ for bucket in response["Buckets"]:
     except s3.exceptions.ClientError:
         result["public_access_blocked"] = False
 
+    try:
+        s3.get_bucket_encryption(Bucket=name)
+        result["encryption_enabled"] = True
+    except s3.exceptions.ClientError:
+        result["encryption_enabled"] = False
+
     findings.append(result)
 
 print(json.dumps(findings, indent=2))
+
+with open("s3_scan_report.json", "w", encoding="utf-8") as f:
+    json.dump(findings, f, indent=2)
