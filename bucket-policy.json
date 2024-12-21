@@ -23,6 +23,16 @@
       "Condition": {
         "Bool": { "aws:SecureTransport": "false" }
       }
+    },
+    {
+      "Sid": "DenyUnencryptedObjectUploads",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::secure-audit-bucket/*",
+      "Condition": {
+        "StringNotEquals": { "s3:x-amz-server-side-encryption": "AES256" }
+      }
     }
   ]
 }
