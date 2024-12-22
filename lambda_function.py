@@ -1,3 +1,13 @@
+"""
+S3 Security Scanner (AWS Lambda Version)
+
+Performs the same S3 compliance checks as s3_scanner.py, adapted for serverless
+execution in AWS Lambda on an Amazon EventBridge schedule (e.g., daily).
+
+Permissions are provided by the Lambda function's IAM execution role rather than
+a local CLI profile (see s3-scanner-policy.json for the required permissions).
+"""
+
 import json
 import boto3
 
@@ -5,6 +15,7 @@ s3 = boto3.client("s3")
 
 
 def lambda_handler(event, context):
+    """Scan all S3 buckets for Public Access Block and default encryption."""
     response = s3.list_buckets()
     findings = []
 

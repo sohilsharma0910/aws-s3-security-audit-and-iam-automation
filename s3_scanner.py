@@ -1,3 +1,13 @@
+"""
+S3 Security Scanner (Local CLI Version)
+
+Audits all S3 buckets in the target AWS account for two critical misconfigurations:
+- Incomplete or disabled S3 Public Access Block configuration
+- Missing default server-side encryption configuration
+
+Uses a dedicated, read-only IAM CLI profile ("s3scanner") rather than administrative credentials.
+"""
+
 import json
 import boto3
 
