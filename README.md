@@ -53,6 +53,16 @@ python s3_scanner.py
 
 The script outputs the JSON audit summary to `stdout` and writes `s3_scan_report.json`.
 
-### 2. Applying the Hardened Bucket Policy
+### 2. Serverless Deployment (AWS Lambda & EventBridge)
+
+1. Create an IAM execution role for AWS Lambda with the permissions in `s3-scanner-policy.json` plus basic CloudWatch Logs permissions (`AWSLambdaBasicExecutionRole`).
+2. Deploy `lambda_function.py` as a Python Lambda function (`lambda_function.lambda_handler`) using that execution role.
+3. Attach an Amazon EventBridge scheduled rule (for example, `rate(1 day)`) to trigger periodic compliance scans and inspect findings in CloudWatch Logs.
+
+### 3. Applying the Hardened Bucket Policy
 
 Replace `<ACCOUNT_ID>`, `<ADMIN_USER>`, and `secure-audit-bucket` in `bucket-policy.json` with your target AWS account ID, authorized IAM principal, and bucket name before applying it to your S3 bucket.
+
+## Cost Considerations
+
+Designed to operate within the AWS Free Tier: IAM policies and roles incur no charge, AWS Lambda includes 1M free requests per month, and CloudWatch log ingestion for lightweight JSON scan summaries remains minimal.
